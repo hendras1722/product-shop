@@ -4,9 +4,9 @@ import { useMemo, useState } from "react";
 import { useListProduct } from "../_api/products";
 import { MultiSelectItem } from "@/components/ui/MultiSelect";
 import ProductPage from "../_components/ProductPage";
-import NavbarPage from "../_components/Navbar";
 import FilterDesktopPage from "../_components/FilterDesktop";
 import FilterMobilePage from "../_components/FilterMobile";
+import { useDebounce } from "@/hooks/useDebounce";
 
 export default function HomePage() {
   const [filter, setFilter] = useState<{ q: string, sortBy: string, skip: number, limit: number, category: MultiSelectItem }>({
@@ -19,14 +19,16 @@ export default function HomePage() {
       value: ""
     }
   });
+  const debouncedSearch = useDebounce(filter.q, 500);
 
   const [stock, setStock] = useState<MultiSelectItem>({
     label: "Semua",
     value: ""
   })
 
-  const { data, loading, error } = useListProduct({
+  const { data, loading } = useListProduct({
     ...filter,
+    q: debouncedSearch,
     category: filter.category.value as string
   })
 
@@ -41,6 +43,7 @@ export default function HomePage() {
   }, [data, stock])
 
   function handleSearch(e: React.ChangeEvent<HTMLInputElement>) {
+    // debounce
     setFilter(prevState => ({
       ...prevState,
       [e.target.name]: e.target.value,
@@ -49,8 +52,7 @@ export default function HomePage() {
   }
 
   return (
-    <div className="px-4" style={{ viewTransitionName: 'featured-list' }}>
-      <NavbarPage />
+    <div className="px-4 pb-4" style={{ viewTransitionName: 'featured-list' }}>
       <div className="grid grid-cols-12 gap-6 my-8">
         <FilterDesktopPage stock={stock} setStock={setStock} filter={filter} setFilter={setFilter} />
 

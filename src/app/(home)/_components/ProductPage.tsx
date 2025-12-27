@@ -9,8 +9,15 @@ import NotFoundList from "./NotFoundList";
 import PaginationWithNumber from "@/components/Pagination";
 import type { MultiSelectItem } from "@/components/ui/MultiSelect";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
-export default function ProductPage({ getDataList, loading, reset, page, totalPage, next, prev, stock }: { getDataList: Product[], loading: boolean, reset: () => void, page: number, totalPage: number, next: () => void, prev: () => void, stock: MultiSelectItem }) {
+export default function ProductPage({ getDataList, loading, reset, page, totalPage, next, prev, stock }: { getDataList: Product[], loading: boolean, reset?: () => void, page: number, totalPage: number, next: () => void, prev: () => void, stock: MultiSelectItem }) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return null;
   return (
     <>
       <div className="grid xl:grid-cols-3 lg:grid-cols-2 md:grid-cols-2 grid-cols-1 gap-4">

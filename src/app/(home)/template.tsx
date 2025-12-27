@@ -1,13 +1,17 @@
 "use client";
 
+import NavbarPage from "./_components/Navbar";
 interface ListLayoutProps {
   children?: React.ReactNode;
 }
 
 export default function ListLayout({ children }: ListLayoutProps) {
   return (
-    <div className="min-h-screen">
-      {children}
+    <div className="bg-slate-50">
+      <NavbarPage />
+      <div className="min-h-screen">
+        {children}
+      </div>
     </div>
   );
 }

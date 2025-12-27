@@ -13,7 +13,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ViewTransition>
+    <ViewTransition >
       {children}
     </ViewTransition>
   );

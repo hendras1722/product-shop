@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "../globals.css";
 import "./_css/home.module.css";
 import { ViewTransition } from "react";
+import NavbarPage from "./_components/Navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

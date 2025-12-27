@@ -19,8 +19,8 @@ export default function FilterMobilePage({ filter, setFilter, handleSearch }: { 
           className="w-full"
         />
       </div>
-      <div className="grid place-items-end w-full">
-        <BaseInput value={filter.q} onChange={handleSearch} name="q" placeholder="Cari kebutuhanmu..." className="shadow-none bg-white! text-black! ring-primary mb-4">
+      <div className="grid place-items-end w-full bg-white px-5 py-2 rounded">
+        <BaseInput value={filter.q} onChange={handleSearch} name="q" placeholder="Cari kebutuhanmu..." className="shadow-none bg-white! text-black! ring-primary">
           <Template name="leading">
             <Icon icon="lucide:search" width={20} height={20} />
           </Template>

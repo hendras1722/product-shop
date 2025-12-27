@@ -1,4 +1,3 @@
-// definePage.ts
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -10,7 +9,6 @@ export type PageConfig = {
   [key: string]: any;
 };
 
-// SSR safe registry
 const pageConfigRegistry =
   typeof window !== "undefined"
     ? new Map<string, PageConfig>()
@@ -31,7 +29,6 @@ export function getPageConfig(path: string): PageConfig | undefined {
   return pageConfigRegistry.get(path);
 }
 
-// Sync define
 export function definePage(path: string, config: PageConfig) {
   if (typeof window !== "undefined") {
     console.log("[definePage] Registering config for:", path, config);
@@ -40,9 +37,8 @@ export function definePage(path: string, config: PageConfig) {
   }
 }
 
-// 🆕 useDefinePage — pake context pathname, bukan usePathname
 export function useDefinePage(config: PageConfig) {
-  const pathname   = usePagePath();
+  const pathname = usePagePath();
   const isFirstRun = useRef(true);
 
   if (isFirstRun.current && pathname && typeof window !== "undefined") {

@@ -1,14 +1,5 @@
 import { useCallback, type RefCallback } from "react";
 
-/**
- * ref - Membuat reactive reference seperti Vue 3
- * Mirip ref() di Vue 3, tapi untuk React
- *
- * @example
- * const count = ref(0);
- * count.value = 5; // set value
- * console.log(count.value); // get value
- */
 export function ref<T>(initialValue?: T) {
   const state = { value: initialValue as T };
 
@@ -66,7 +57,7 @@ export function reactive<T extends object>(obj: T): T {
  */
 export function useTemplateRef<T = any>() {
   const elementRef = ref<T | null>(null);
-  const proxyRef   = ref<any>(null);
+  const proxyRef = ref<any>(null);
 
   const refCallback: RefCallback<T> = useCallback(
     (el: T | null) => {

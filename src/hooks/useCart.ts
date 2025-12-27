@@ -5,8 +5,9 @@ export type CartItem = {
   id: number | string;
   title: string;
   price: number;
-  image?: string;
   quantity: number;
+  min: number;
+  thumbnail: string;
 };
 
 type CartState = {
