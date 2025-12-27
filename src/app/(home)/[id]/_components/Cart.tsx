@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Product } from "../../_type/product";
+import type { Product } from "../../_type/product";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,7 +10,7 @@ import { useCartStore } from "@/hooks/useCart";
 export default function Cart({ data, selectedImage }: { data: Product | null, selectedImage: number }) {
 
   const [quantity, setQuantity] = useState(1);
-  const addItem = useCartStore((s) => s.addItem);
+  const addItem                 = useCartStore((s) => s.addItem);
 
   const count = useMemo(() => {
     return Math.round((data?.price ?? 0) * ((data?.minimumOrderQuantity ?? 0) * quantity));

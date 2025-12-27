@@ -1,6 +1,7 @@
-import { MultiSelect, MultiSelectItem } from "@/components/ui/MultiSelect";
+import type { MultiSelectItem } from "@/components/ui/MultiSelect";
+import { MultiSelect } from "@/components/ui/MultiSelect";
 import { Separator } from "@/components/ui/separator";
-import { Category } from "../_type/category";
+import type { Category } from "../_type/category";
 
 export default function FilterDesktopPage({ stock, setStock, filter, setFilter }: { stock: MultiSelectItem, setStock: React.Dispatch<React.SetStateAction<MultiSelectItem>>, filter: { category: MultiSelectItem, q: string, sortBy: string, skip: number, limit: number }, setFilter: React.Dispatch<React.SetStateAction<{ category: MultiSelectItem, q: string, sortBy: string, skip: number, limit: number }>> }) {
   return (

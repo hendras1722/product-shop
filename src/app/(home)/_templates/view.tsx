@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useListProduct } from "../_api/products";
-import { MultiSelectItem } from "@/components/ui/MultiSelect";
+import type { MultiSelectItem } from "@/components/ui/MultiSelect";
 import ProductPage from "../_components/ProductPage";
 import FilterDesktopPage from "../_components/FilterDesktop";
 import FilterMobilePage from "../_components/FilterMobile";
@@ -19,7 +19,7 @@ export default function HomePage() {
       value: ""
     }
   });
-  const debouncedSearch = useDebounce(filter.q, 500);
+  const debouncedSearch     = useDebounce(filter.q, 500);
 
   const [stock, setStock] = useState<MultiSelectItem>({
     label: "Semua",

@@ -1,4 +1,4 @@
-import { VariantProps } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
 import { Button, buttonVariants } from "../ui/button";
 import { cn } from "@/lib/utils";
 import { useSlots } from "use-react-utilities";

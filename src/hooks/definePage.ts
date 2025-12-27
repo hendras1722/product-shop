@@ -38,7 +38,7 @@ export function definePage(path: string, config: PageConfig) {
 }
 
 export function useDefinePage(config: PageConfig) {
-  const pathname = usePagePath();
+  const pathname   = usePagePath();
   const isFirstRun = useRef(true);
 
   if (isFirstRun.current && pathname && typeof window !== "undefined") {

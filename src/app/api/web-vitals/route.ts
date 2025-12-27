@@ -1,4 +1,4 @@
-import { NextRequest } from "next/server";
+import type { NextRequest } from "next/server";
 import { writeFile, readFile } from "fs/promises";
 import path from "path";
 

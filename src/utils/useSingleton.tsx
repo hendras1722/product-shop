@@ -1,5 +1,6 @@
 import React, { type ComponentType } from "react";
-import { createRoot, Root } from "react-dom/client";
+import type { Root } from "react-dom/client";
+import { createRoot } from "react-dom/client";
 import { Queue } from "./queue";
 
 interface Instance {
@@ -56,7 +57,6 @@ async function createInstance(component: ComponentType<any>) {
     instances!.set(component.name, instance);
     renderInstances();
 
-    // Tunggu render React berikutnya selesai
     await new Promise((resolve) => setTimeout(resolve, 0));
   }
 
@@ -71,18 +71,11 @@ async function removeInstance(component: ComponentType<any>) {
   }
 }
 
-/**
- * Mengambil instance global (singleton) dari sebuah komponen React.
- * Semua operasi dijalankan berurutan untuk mencegah race condition.
- */
 export async function useSingleton<T = any>(component: ComponentType<any>): Promise<T> {
   const result = await queue.add(() => createInstance(component));
   return result as T;
 }
 
-/**
- * Menghapus instance global dari daftar singleton.
- */
 export async function removeSingleton(component: ComponentType<any>): Promise<void> {
   await queue.add(() => removeInstance(component));
 }

@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
-import { Button, buttonVariants } from "@/components/ui/button";
+import type { Button} from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Icon } from "@iconify/react";
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {

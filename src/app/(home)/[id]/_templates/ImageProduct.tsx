@@ -1,7 +1,7 @@
 'use client'
 
 import Image from "next/image";
-import { Product } from "../../_type/product";
+import type { Product } from "../../_type/product";
 
 export default function ImageProduct({ data, selectedImage, setSelectedImage, isMobile }: { data: Product | null, selectedImage: number, setSelectedImage: React.Dispatch<React.SetStateAction<number>>, isMobile: boolean }) {
   return (

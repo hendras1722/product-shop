@@ -1,5 +1,6 @@
 import React, { forwardRef, useImperativeHandle, useMemo } from "react";
-import { CalendarDate, DateValue, startOfWeek, getWeeksInMonth } from "@internationalized/date";
+import type { DateValue} from "@internationalized/date";
+import { CalendarDate, startOfWeek, getWeeksInMonth } from "@internationalized/date";
 import { Icon } from "@iconify/react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 

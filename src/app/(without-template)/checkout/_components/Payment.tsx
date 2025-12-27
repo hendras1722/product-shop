@@ -1,4 +1,4 @@
-import { CartItem } from "@/hooks/useCart";
+import type { CartItem } from "@/hooks/useCart";
 import { Button } from "@/components/ui/button";
 import { useMemo } from "react";
 

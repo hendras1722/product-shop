@@ -1,14 +1,15 @@
 import ArrayMap from "@/hooks/arrayMap";
-import { CartItem, useCartStore } from "@/hooks/useCart";
+import type { CartItem} from "@/hooks/useCart";
+import { useCartStore } from "@/hooks/useCart";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 export default function Cart({ itemCart }: { itemCart: CartItem[] }) {
-  const router = useRouter()
+  const router         = useRouter()
   const updateQuantity = useCartStore((s) => s.updateQuantity);
-  const removeItem = useCartStore((s) => s.removeItem);
+  const removeItem     = useCartStore((s) => s.removeItem);
 
   const handleQuantity = (item: CartItem, action: 'plus' | 'minus') => {
     if (action === 'plus') {

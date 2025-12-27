@@ -14,17 +14,17 @@ import DetailProduct from "../_components/DetailProduct";
 import Cart from "../_components/Cart";
 
 export default function ViewPage() {
-  const { id } = useParams();
+  const { id }                            = useParams();
   const [selectedImage, setSelectedImage] = useState(0);
-  const [mounted, setMounted] = useState(false);
-  const [filter, setFilter] = useState<{ q: string, sortBy: string, skip: number, limit: number }>({
+  const [mounted, setMounted]             = useState(false);
+  const [filter, setFilter]               = useState<{ q: string, sortBy: string, skip: number, limit: number }>({
     q: "",
     sortBy: "",
     skip: 0,
     limit: 10,
   });
 
-  const { data, loading, execute } = useDetailProduct({ id: id as string });
+  const { data, loading, execute }                     = useDetailProduct({ id: id as string });
   const { data: relatedData, loading: relatedLoading } = useListProduct({
     category: data?.category,
     skip: filter.skip,

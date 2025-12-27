@@ -23,6 +23,7 @@ export default tseslint.config(
       unicorn: unicornPlugin,
       "align-assignments": alignAssignments,
       prettier: pluginPrettier, 
+      "@typescript-eslint": tseslint.plugin,
     },
     languageOptions: {
       parser: tseslint.parser,

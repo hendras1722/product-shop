@@ -1,7 +1,7 @@
 "use client";
 
 import { useHttp } from "@/hooks/useHttp";
-import { Product } from "../../_type/product";
+import type { Product } from "../../_type/product";
 
 export function useDetailProduct({ id }: { id: string }) {
   const getDetailProduct = useHttp<Product>(`/products/${id}`, {

@@ -2,8 +2,8 @@
 
 import { useHttp } from "@/hooks/useHttp";
 import { useEffect } from "react";
-import { BaseResponseList } from "@/type/BaseResponse";
-import { Product } from "../_type/product";
+import type { BaseResponseList } from "@/type/BaseResponse";
+import type { Product } from "../_type/product";
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
 

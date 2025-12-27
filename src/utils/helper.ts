@@ -20,15 +20,6 @@ export function ref<T>(initialValue?: T) {
   });
 }
 
-/**
- * reactive - Membuat reactive object seperti Vue 3
- * Mirip reactive() di Vue 3, tapi untuk React
- *
- * @example
- * const state = reactive({ count: 0, name: 'John' });
- * state.count = 5; // langsung akses tanpa .value
- * console.log(state.name);
- */
 export function reactive<T extends object>(obj: T): T {
   return new Proxy(obj, {
     get(target, prop) {
@@ -41,23 +32,9 @@ export function reactive<T extends object>(obj: T): T {
   });
 }
 
-/**
- * useTemplateRef - Mirip Vue 3 templateRef
- * Bisa langsung digunakan sebagai ref dan akses property tanpa .current
- * Compatible dengan React Server Components
- *
- * @example
- * const input = useTemplateRef<HTMLInputElement>();
- *
- * <input ref={input} />
- *
- * // Akses langsung tanpa .current (tapi harus cek null dulu)
- * input.value?.focus();
- * input.value?.value;
- */
 export function useTemplateRef<T = any>() {
   const elementRef = ref<T | null>(null);
-  const proxyRef = ref<any>(null);
+  const proxyRef   = ref<any>(null);
 
   const refCallback: RefCallback<T> = useCallback(
     (el: T | null) => {
@@ -69,12 +46,10 @@ export function useTemplateRef<T = any>() {
   if (!proxyRef.value) {
     proxyRef.value = new Proxy(refCallback, {
       get(_, prop) {
-        // Expose .value seperti Vue 3
         if (prop === "value") {
           return elementRef.value;
         }
 
-        // Akses property dari element
         const element = elementRef.value;
         if (element && typeof element === "object" && prop in element) {
           const value = (element as any)[prop];

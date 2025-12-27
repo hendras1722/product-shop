@@ -1,5 +1,5 @@
 import { Icon } from "@iconify/react";
-import { Product } from "../../_type/product";
+import type { Product } from "../../_type/product";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import ArrayMap from "@/hooks/arrayMap";

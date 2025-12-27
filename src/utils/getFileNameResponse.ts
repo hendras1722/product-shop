@@ -1,5 +1,5 @@
 import { formatDate } from "date-fns";
-import { FetchResponse } from "ofetch";
+import type { FetchResponse } from "ofetch";
 
 export const typeFileDocument = {
   xls: [

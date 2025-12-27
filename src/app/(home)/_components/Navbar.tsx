@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 
 export default function NavbarPage({ isCart = true }: { isCart?: boolean }) {
   const [mounted, setMounted] = useState(false);
-  const totalItems = useCartStore((s) => s.items.length);
+  const totalItems            = useCartStore((s) => s.items.length);
 
   useEffect(() => {
     setMounted(true)
